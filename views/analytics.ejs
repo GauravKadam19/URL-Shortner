@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("./partials/header") %>
+    <title>Analytics - SnapLink</title>
+    <style>
+        body { background: #F7F7FB; }
+        .analytics-wrap {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        .stat-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #5B5BF6;
+        }
+        table { font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <%- include("./partials/navbar") %>
+
+    <div class="analytics-wrap">
+        <h4 class="mb-1"><%= url.name %></h4>
+        <p class="text-muted small mb-4"><%= url.fullUrl %></p>
+
+        <div class="stat-card text-center">
+            <div class="stat-number"><%= url.clicks %></div>
+            <div class="text-muted">Total Clicks</div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="stat-card">
+                    <h6>Devices</h6>
+                    <% Object.keys(deviceBreakdown).forEach(function(device) { %>
+                        <div class="d-flex justify-content-between">
+                            <span><%= device %></span>
+                            <span><%= deviceBreakdown[device] %></span>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="stat-card">
+                    <h6>Countries</h6>
+                    <% Object.keys(countryBreakdown).forEach(function(country) { %>
+                        <div class="d-flex justify-content-between">
+                            <span><%= country %></span>
+                            <span><%= countryBreakdown[country] %></span>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <h6 class="mb-3">Recent Clicks</h6>
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Device</th>
+                        <th>Browser</th>
+                        <th>Country</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% clicks.forEach(function(click) { %>
+                        <tr>
+                            <td><%= click.createdAt.toLocaleString() %></td>
+                            <td><%= click.deviceType %></td>
+                            <td><%= click.browser %></td>
+                            <td><%= click.country %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <%- include("./partials/script") %>
+</body>
+</html>

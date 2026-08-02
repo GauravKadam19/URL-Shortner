@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("./partials/header") %>
+    <title>SnapLink</title>
+    <style>
+        body {
+            background: #F7F7FB;
+        }
+
+        .hero {
+            max-width: 600px;
+            margin: 6rem auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-weight: 700;
+            color: #1A1A2E;
+        }
+
+        .hero h1 span {
+            color: #5B5BF6;
+        }
+
+        .url-section {
+            max-width: 960px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+
+        .url-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .url-card .short-link {
+            font-weight: 600;
+            color: #5B5BF6;
+        }
+
+        .url-card .full-link {
+            color: #6c757d;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #888;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include("./partials/navbar") %>
+
+    <% if (!locals.user) { %>
+
+        <!-- Guest view -->
+        <div class="hero">
+            <h1>Shorten links. <span>Track everything.</span></h1>
+            <p class="text-muted mt-3">
+                Create short, shareable links and see exactly who's clicking them —
+                device, location, and time, all in one place.
+            </p>
+            <a href="/user/signup" class="btn btn-danger mt-3 px-4">Get Started</a>
+        </div>
+
+    <% } else { %>
+
+        <!-- Logged-in view -->
+        <div class="url-section">
+            <h4 class="mb-4">Your Links</h4>
+
+            <% if (locals.urls && urls.length > 0) { %>
+
+                <% urls.forEach(function(url) { %>
+                    <div class="url-card d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div>
+                            <div class="short-link">
+                                <%= url.name %> · /url/<%= url.shortCode %>
+                            </div>
+                            <a href="<%= url.fullUrl %>" class="full-link" target="_blank">
+                                <%= url.fullUrl %>
+                            </a>
+                            <div class="text-muted small mt-1">
+                                <%= url.clicks %> clicks
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="/url/<%= url._id %>/analytics" class="btn btn-outline-primary btn-sm">
+                                View Analytics
+                            </a>
+                            <a href="/url/<%= url.shortCode %>" target="_blank" class="btn btn-outline-secondary btn-sm">
+                                Visit
+                            </a>
+                        </div>
+                    </div>
+                <% }); %>
+
+            <% } else { %>
+
+                <div class="empty-state">
+                    <p>You haven't created any links yet.</p>
+                    <p class="small">Click "Create SnapLink" in the navbar to get started.</p>
+                </div>
+
+            <% } %>
+        </div>
+
+    <% } %>
+
+    <%- include("./partials/script") %>
+</body>
+
+</html>
